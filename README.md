@@ -131,3 +131,10 @@ cp .env.example .env
 npm run dev
 # Frontend runs on http://localhost:5173
 ```
+
+---
+
+### Known Limitations & Future Roadmap
+- **Authentication & RBAC:** Currently operates as a single-tenant SRE command center; adding JWT authentication and role-based access control (`On-Call Engineer` vs. `Incident Commander`) is planned for multi-team production deployments.
+- **Live Alert Ingestion:** Incidents are currently declared via the REST API/UI or seeded locally (`npm run seed`); future iterations would expose an authenticated webhook receiver for Prometheus Alertmanager and PagerDuty payloads.
+- **Real-Time Push Updates:** The dashboard currently syncs state via REST API requests; integrating WebSockets (`Socket.io`) or Server-Sent Events (SSE) would enable sub-second live SLA countdown updates across multiple concurrent operators.
